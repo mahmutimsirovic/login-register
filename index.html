@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Auth App</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Authentication App</h1>
+
+    <!-- Register Form -->
+<div class="form-container" id="registerForm">
+  <h2>Create Account</h2>
+  <input type="text" id="regUsername" placeholder="Username">
+  <input type="password" id="regPassword" placeholder="Password" oninput="checkStrength()">
+  <small class="hint">Password must be 8+ chars, include uppercase, number, and special character.</small>
+  <div id="passwordError" class="error"></div>
+  <button onclick="register()">Register</button>
+  <p class="switch-text">
+    Already have an account? 
+    <span onclick="showLogin()">Login here</span>
+  </p>
+</div>
+
+
+
+    <!-- Login Form (hidden initially) -->
+    <div class="form-container" id="loginForm" style="display:none;">
+      <h2>Login</h2>
+      <input type="text" id="loginUsername" placeholder="Username">
+      <input type="password" id="loginPassword" placeholder="Password">
+      <button onclick="login()">Login</button>
+      <p class="switch-text">
+        Don’t have an account? 
+        <span onclick="showRegister()">Register here</span>
+      </p>
+    </div>
+
+    <!-- Dashboard -->
+    <div class="dashboard" id="dashboard" style="display:none;">
+      <h2>Welcome, <span id="userDisplay"></span>!</h2>
+      <button onclick="logout()">Logout</button>
+    </div>
+  </div>
+
+  
+  <script src="script.js"></script>
+</body>
+</html>
